@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЭДВАНТА | Публикации</title>
+  <style>
+    :root {
+      --red: #ce122d;
+      --gray: #a8aeb1;
+      --dark: #202124;
+      --text: #25262a;
+      --muted: #777b82;
+      --line: rgba(32, 33, 36, 0.1);
+      --bg: #f4f1ec;
+      --card: #ffffff;
+      --soft: rgba(255, 255, 255, 0.78);
+      --shadow: 0 18px 60px rgba(42, 32, 32, 0.08);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(206, 18, 45, 0.08), transparent 30%),
+        radial-gradient(circle at 92% 10%, rgba(168, 174, 177, 0.16), transparent 28%),
+        var(--bg);
+    }
+
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    .hidden { display: none !important; }
+
+    .splash {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      transition: opacity .65s ease, visibility .65s ease;
+    }
+
+    .splash.out { opacity: 0; visibility: hidden; }
+
+    .splash-card {
+      width: min(880px, calc(100vw - 40px));
+      padding: clamp(34px, 5vw, 62px);
+      border: 1px solid rgba(168, 174, 177, .28);
+      border-radius: 34px;
+      background: linear-gradient(180deg, #fff, #fbf8f4);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .splash-logo {
+      width: min(680px, 82vw);
+      max-height: 140px;
+      object-fit: contain;
+      margin-bottom: 34px;
+    }
+
+    .splash-slogan {
+      margin: 0;
+      color: var(--red);
+      font-size: clamp(26px, 4.2vw, 48px);
+      line-height: 1.08;
+      font-weight: 850;
+      letter-spacing: -0.045em;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid rgba(32, 33, 36, .08);
+      background: rgba(244, 241, 236, .78);
+      backdrop-filter: blur(18px);
+    }
+
+    .topbar-inner {
+      width: min(980px, calc(100vw - 28px));
+      margin: 0 auto;
+      padding: 14px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .home-arrow {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.58);
+      background: rgba(255, 255, 255, 0.56);
+      color: var(--red);
+      font-size: 23px;
+      font-weight: 900;
+      backdrop-filter: blur(14px) saturate(145%);
+      -webkit-backdrop-filter: blur(14px) saturate(145%);
+      box-shadow: 0 10px 24px rgba(46, 37, 37, 0.065), inset 0 1px 0 rgba(255,255,255,0.64);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      border: 0;
+      background: transparent;
+      padding: 0;
+    }
+
+    .brand img {
+      height: 42px;
+      width: auto;
+      display: block;
+    }
+
+    main {
+      width: min(980px, calc(100vw - 28px));
+      margin: 0 auto;
+      padding: 22px 0 70px;
+    }
+
+    .feed-wrap {
+      width: min(720px, 100%);
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    .vk-post {
+      background: var(--card);
+      border: 1px solid rgba(168, 174, 177, .24);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(16px, 3vw, 24px);
+      overflow: hidden;
+    }
+
+    .vk-post-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .vk-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      object-fit: contain;
+      background: #fff;
+      border: 1px solid rgba(206, 18, 45, .12);
+      padding: 7px;
+    }
+
+    .vk-post-head strong {
+      display: block;
+      font-size: 16px;
+      line-height: 1.2;
+    }
+
+    .vk-post-head span {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .vk-post h2 {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 3vw, 32px);
+      line-height: 1.12;
+      letter-spacing: -0.04em;
+    }
+
+    .vk-post p {
+      margin: 0 0 16px;
+      color: #43464b;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    .vk-post-image {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(206, 18, 45, .12), rgba(168, 174, 177, .2));
+    }
+
+    .vk-post-footer {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .vk-like {
+      border: 1px solid rgba(32, 33, 36, .1);
+      background: #f7f7f7;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-weight: 800;
+    }
+
+    .vk-like.liked {
+      color: var(--red);
+      border-color: rgba(206, 18, 45, .24);
+      background: rgba(206, 18, 45, .07);
+    }
+
+    .vk-post-actions {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .vk-post-actions button {
+      border: 1px solid rgba(32, 33, 36, .1);
+      border-radius: 16px;
+      padding: 12px 10px;
+      background: #fafafa;
+      color: var(--text);
+      font-weight: 850;
+    }
+
+    .vk-post-actions button:first-child {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(206, 18, 45, .18);
+    }
+
+    .empty-card, .notice {
+      background: var(--soft);
+      border: 1px solid rgba(168, 174, 177, .24);
+      border-radius: 20px;
+      padding: 18px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      background: rgba(32, 33, 36, .42);
+      backdrop-filter: blur(10px);
+    }
+
+    .modal-card {
+      width: min(760px, 100%);
+      max-height: min(88vh, 900px);
+      overflow: auto;
+      background: #fff;
+      border-radius: 30px;
+      box-shadow: 0 28px 110px rgba(0, 0, 0, .2);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      z-index: 5;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.58);
+      background: rgba(255, 255, 255, 0.74);
+      backdrop-filter: blur(14px) saturate(145%);
+      -webkit-backdrop-filter: blur(14px) saturate(145%);
+      box-shadow: 0 10px 26px rgba(46, 37, 37, 0.08), inset 0 1px 0 rgba(255,255,255,0.75);
+      color: var(--text);
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .password-box {
+      padding: clamp(24px, 4vw, 38px);
+    }
+
+    .password-box h2 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -0.04em;
+    }
+
+    .password-box p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .password-box input {
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 15px 16px;
+      border: 1px solid rgba(32, 33, 36, .14);
+      border-radius: 16px;
+      outline: none;
+    }
+
+    .password-box input:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 4px rgba(206, 18, 45, .08);
+    }
+
+    .password-box button:not(.modal-close) {
+      width: 100%;
+      border: 0;
+      border-radius: 16px;
+      padding: 15px 16px;
+      background: var(--red);
+      color: #fff;
+      font-weight: 900;
+    }
+
+    .error-text {
+      margin-top: 10px;
+      color: var(--red);
+      font-weight: 800;
+    }
+
+    .article-image {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 30px 30px 0 0;
+    }
+
+    .article-content {
+      padding: clamp(24px, 4vw, 42px);
+    }
+
+    .article-tag {
+      display: inline-flex;
+      width: max-content;
+      margin-bottom: 14px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: rgba(206, 18, 45, .08);
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .article-content h2 {
+      margin: 0 0 18px;
+      font-size: clamp(30px, 4.5vw, 52px);
+      line-height: 1.04;
+      letter-spacing: -0.05em;
+    }
+
+    .article-text {
+      color: #34363a;
+      font-size: 18px;
+      line-height: 1.72;
+    }
+
+    .article-text p { margin: 0 0 16px; }
+    .article-text blockquote {
+      margin: 18px 0;
+      padding-left: 18px;
+      border-left: 4px solid var(--red);
+      color: var(--muted);
+    }
+    .article-text img { max-width: 100%; border-radius: 18px; }
+
+    .dev-layout {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .dev-nav, .dev-panel {
+      background: #fff;
+      border: 1px solid rgba(168, 174, 177, .24);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .dev-nav {
+      display: grid;
+      gap: 8px;
+    }
+
+    .dev-nav button {
+      width: 100%;
+      text-align: left;
+      border: 0;
+      border-radius: 15px;
+      padding: 13px 14px;
+      background: transparent;
+      color: var(--text);
+      font-weight: 850;
+    }
+
+    .dev-nav button.active {
+      color: var(--red);
+      background: rgba(206, 18, 45, .08);
+    }
+
+    .dev-panel h2 {
+      margin: 0 0 18px;
+      font-size: clamp(28px, 3vw, 40px);
+      letter-spacing: -0.04em;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: var(--muted); font-size: 13px; font-weight: 850; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      border: 1px solid rgba(32, 33, 36, .12);
+      border-radius: 15px;
+      padding: 13px 14px;
+      outline: none;
+      background: #fff;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 17px 17px 0 0;
+      background: #fafafa;
+    }
+
+    .toolbar button, .small-btn, .danger-btn, .filter-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 13px;
+      padding: 9px 11px;
+      color: var(--text);
+      font-weight: 850;
+    }
+
+    .editor {
+      min-height: 340px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-top: 0;
+      border-radius: 0 0 17px 17px;
+      outline: none;
+      line-height: 1.7;
+      background: #fff;
+    }
+
+    .editor:empty:before {
+      content: "Начните писать статью. Можно вставлять заголовки, списки, цитаты, ссылки и изображения.";
+      color: #a0a3aa;
+    }
+
+    .primary-btn {
+      border: 0;
+      border-radius: 16px;
+      padding: 14px 18px;
+      background: var(--red);
+      color: #fff;
+      font-weight: 900;
+      box-shadow: 0 14px 30px rgba(206, 18, 45, .2);
+    }
+
+    .danger-btn {
+      color: var(--red);
+      border-color: rgba(206, 18, 45, .24);
+      background: rgba(206, 18, 45, .07);
+    }
+
+    .feed-filter {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .filter-btn.active {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+
+    .edit-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .edit-item {
+      display: grid;
+      grid-template-columns: 74px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px;
+    }
+
+    .edit-item img {
+      width: 74px;
+      height: 58px;
+      border-radius: 14px;
+      object-fit: cover;
+    }
+
+    .item-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+
+    .stats-section {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .stats-section:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
+
+    .stats-section h3 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      letter-spacing: -0.03em;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .stat-card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fafafa;
+    }
+
+    .stat-card span {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    .stat-card strong {
+      display: block;
+      margin-top: 8px;
+      color: var(--red);
+      font-size: 34px;
+      line-height: 1;
+    }
+
+    @media (max-width: 860px) {
+      .dev-layout { grid-template-columns: 1fr; }
+      .dev-nav { display: flex; overflow-x: auto; }
+      .dev-nav button { white-space: nowrap; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner, main { width: min(100% - 22px, 980px); }
+      .brand img { height: 38px; }
+      .vk-post-actions { grid-template-columns: 1fr; }
+      .form-grid, .stats-grid { grid-template-columns: 1fr; }
+      .edit-item { grid-template-columns: 62px 1fr; }
+      .edit-item img { width: 62px; height: 50px; }
+      .item-actions { grid-column: 1 / -1; justify-content: flex-start; }
+    }
+  
+
+    /* Glassmorphism feed update */
+    body {
+      background:
+        radial-gradient(circle at 12% 6%, rgba(206, 18, 45, 0.18), transparent 27%),
+        radial-gradient(circle at 88% 12%, rgba(168, 174, 177, 0.28), transparent 30%),
+        radial-gradient(circle at 50% 95%, rgba(206, 18, 45, 0.07), transparent 36%),
+        linear-gradient(135deg, #fbf8f2 0%, #f2eee8 48%, #f8f5ef 100%);
+      background-attachment: fixed;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      border-radius: 999px;
+      filter: blur(2px);
+      pointer-events: none;
+    }
+
+    body::before {
+      width: 360px;
+      height: 360px;
+      left: -130px;
+      top: 180px;
+      background: rgba(206, 18, 45, 0.11);
+    }
+
+    body::after {
+      width: 420px;
+      height: 420px;
+      right: -160px;
+      bottom: 80px;
+      background: rgba(168, 174, 177, 0.22);
+    }
+
+    .topbar {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.42);
+      background: rgba(255, 255, 255, 0.34);
+      backdrop-filter: blur(26px) saturate(150%);
+      -webkit-backdrop-filter: blur(26px) saturate(150%);
+      box-shadow: 0 12px 36px rgba(46, 37, 37, 0.055);
+    }
+
+    .feed-wrap {
+      width: min(760px, 100%);
+      gap: 24px;
+      padding-top: 10px;
+    }
+
+    .vk-post {
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.58);
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.43)),
+        rgba(255, 255, 255, 0.34);
+      backdrop-filter: blur(28px) saturate(165%);
+      -webkit-backdrop-filter: blur(28px) saturate(165%);
+      box-shadow:
+        0 28px 80px rgba(50, 39, 39, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.72),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.24);
+      border-radius: 34px;
+      padding: clamp(18px, 3vw, 28px);
+      overflow: hidden;
+      transform: translateZ(0);
+    }
+
+    .vk-post::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(206, 18, 45, 0.12), transparent 26%),
+        linear-gradient(120deg, rgba(255,255,255,0.32), transparent 38%);
+      pointer-events: none;
+    }
+
+    .vk-post > * { position: relative; z-index: 1; }
+
+    .vk-post-head {
+      padding: 10px;
+      margin: -8px -8px 18px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.44);
+    }
+
+    .vk-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 10px 24px rgba(206, 18, 45, 0.08);
+      padding: 8px;
+    }
+
+    .vk-post-head strong {
+      font-size: 17px;
+      letter-spacing: -0.01em;
+    }
+
+    .vk-post-head span {
+      color: rgba(37, 38, 42, 0.58);
+      font-weight: 650;
+    }
+
+    .vk-post h2 {
+      font-size: clamp(25px, 3.2vw, 36px);
+      line-height: 1.08;
+      margin-bottom: 12px;
+    }
+
+    .vk-post p {
+      color: rgba(37, 38, 42, 0.74);
+      font-size: 17px;
+      line-height: 1.62;
+      margin-bottom: 18px;
+    }
+
+    .vk-post-image {
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.58);
+      box-shadow:
+        0 18px 42px rgba(32, 33, 36, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .vk-post-footer {
+      margin-top: 18px;
+      padding: 14px 14px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.48);
+      color: rgba(37, 38, 42, 0.62);
+      font-weight: 750;
+    }
+
+    .vk-like,
+    .vk-post-actions button {
+      background: rgba(255, 255, 255, 0.44);
+      border: 1px solid rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(14px) saturate(145%);
+      -webkit-backdrop-filter: blur(14px) saturate(145%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 10px 22px rgba(46, 37, 37, 0.055);
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    .vk-like:hover,
+    .vk-post-actions button:hover {
+      transform: translateY(-1px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 16px 32px rgba(46, 37, 37, 0.09);
+    }
+
+    .vk-like.liked {
+      color: var(--red);
+      background: rgba(206, 18, 45, 0.08);
+      border-color: rgba(206, 18, 45, 0.20);
+    }
+
+    .vk-post-actions {
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .vk-post-actions button {
+      border-radius: 18px;
+      padding: 13px 12px;
+      color: rgba(37, 38, 42, 0.86);
+    }
+
+    .vk-post-actions button:first-child {
+      background: linear-gradient(135deg, rgba(206, 18, 45, 0.96), rgba(180, 14, 38, 0.96));
+      border-color: rgba(206, 18, 45, 0.55);
+      color: #fff;
+      box-shadow: 0 18px 38px rgba(206, 18, 45, 0.22), inset 0 1px 0 rgba(255,255,255,0.22);
+    }
+
+    .empty-card, .notice, .dev-panel, .dev-nav, .modal-card {
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      box-shadow: 0 24px 70px rgba(50, 39, 39, 0.10);
+    }
+
+    @media (max-width: 640px) {
+      .feed-wrap { gap: 18px; }
+      .vk-post { border-radius: 28px; }
+      .vk-post-head { border-radius: 22px; }
+      .vk-post-image { border-radius: 22px; }
+    }
+
+  </style>
+</head>
+<body>
+  <section class="splash" id="splash">
+    <div class="splash-card">
+      <img class="splash-logo" src="надпись к.png" alt="ЭДВАНТА" />
+      <h1 class="splash-slogan" id="splashSlogan">Когда нужно, чтобы работало</h1>
+    </div>
+  </section>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="header-left">
+          <button class="home-arrow hidden" id="homeArrow" title="Вернуться в основную ленту">←</button>
+          <button class="brand" id="logoButton" title="Вход">
+            <img src="лого к.png" alt="ЭДВАНТА" />
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main"></main>
+  </div>
+
+  <section class="modal hidden" id="passwordModal">
+    <div class="modal-card password-box">
+      <button class="modal-close" data-close-password>×</button>
+      <h2>Вход</h2>
+      <p>Введите пароль. Сайт сам откроет нужный раздел.</p>
+      <input type="password" id="passwordInput" placeholder="Пароль" autocomplete="current-password" />
+      <button id="passwordSubmit">Войти</button>
+      <div class="error-text hidden" id="passwordError">Неверный пароль</div>
+    </div>
+  </section>
+
+  <section class="modal hidden" id="articleModal"></section>
+
+  <script>
+    const SLOGANS = [
+      'Когда нужно, чтобы работало',
+      'Преимущество во всем',
+      'Предсказуемость результата в реальных условиях производства',
+      'Мы управляем результатом, а не надеемся на него',
+      'Команда профессионалов'
+    ];
+
+    const DEFAULT_POSTS = [
+      {
+        id: 'public-1',
+        feed: 'public',
+        tag: 'Готовая еда',
+        title: 'Соус, который не теряется в продукте',
+        excerpt: 'Готовый майонезный соус «Пряный» помогает сократить операции и сохранить яркий вкус в шаурме, пицце, сэндвичах и бургерах.',
+        image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1200&q=80',
+        body: '<p>Сейчас производители все чаще хотят сократить количество операций и работать с готовыми решениями, которые дают стабильный результат без лишней настройки на каждом этапе.</p><p>Под эту задачу в ЭДВАНТА разработали майонезный соус «Пряный». Он дает выраженный пряный профиль, заметен в готовом продукте и не уходит во вкус фона.</p><blockquote>Практический смысл простой: меньше ручной доработки, понятнее вкус, стабильнее повторяемость от партии к партии.</blockquote>'
+      },
+      {
+        id: 'public-2',
+        feed: 'public',
+        tag: 'Стабильность',
+        title: 'Весенне-летний период как стресс-тест для продукции',
+        excerpt: 'Рост температуры, логистика и складские перегрузки сильнее всего проверяют рецептуру на устойчивость.',
+        image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80',
+        body: '<p>В сезон важна не только себестоимость и вкус. На первый план выходит способность продукта выдерживать реальные условия хранения, транспортировки и реализации.</p><p>Именно поэтому консерванты стоит рассматривать не как дополнительную опцию, а как инструмент управления стабильностью продукта.</p>'
+      },
+      {
+        id: 'tech-1',
+        feed: 'tech',
+        tag: 'Для команды',
+        title: 'Тестирование соусов в продуктах высокой готовности',
+        excerpt: 'Короткая внутренняя заметка о логике тестов, фиксации результата и обратной связи от производства.',
+        image: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1200&q=80',
+        body: '<p>При тестировании готовых соусов важно фиксировать не только вкус сразу после внесения, но и поведение после охлаждения, хранения и разогрева.</p><p>Отдельно отмечайте расслоение, водянистость, изменение ароматики и то, насколько соус читается в готовом продукте.</p>'
+      },
+      {
+        id: 'tech-2',
+        feed: 'tech',
+        tag: 'Внутри компании',
+        title: 'Фокус недели: предсказуемость результата',
+        excerpt: 'Один критерий, который стоит держать в голове при подготовке материалов, тестов и клиентских рекомендаций.',
+        image: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=80',
+        body: '<p>Когда мы говорим о технологическом решении, клиенту важен не сам ингредиент в отрыве от процесса. Ему важно понимать, что произойдет в его реальных условиях.</p><p>Поэтому в материалах и обсуждениях держим фокус на результате: стабильность, повторяемость, понятная логика применения.</p>'
+      }
+    ];
+
+    const state = { mode: 'public', editId: null, feedFilter: 'all' };
+    const $ = (id) => document.getElementById(id);
+
+    function getVisitorId() {
+      let id = localStorage.getItem('advantaVisitorId');
+      if (!id) {
+        id = 'visitor-' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+        localStorage.setItem('advantaVisitorId', id);
+      }
+      return id;
+    }
+
+    function read(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+      catch { return fallback; }
+    }
+
+    function write(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
+
+    function getPosts() {
+      const stored = read('advantaPosts', null);
+      if (!stored) {
+        write('advantaPosts', DEFAULT_POSTS);
+        return DEFAULT_POSTS;
+      }
+      return stored;
+    }
+
+    function savePosts(posts) { write('advantaPosts', posts); }
+
+    function getStats() {
+      return read('advantaStats', {
+        views: {}, viewedByPost: {}, likes: {}, likedByPost: {},
+        techPasswordInputs: 0, devPasswordInputs: 0,
+        techUniqueVisitors: [], devUniqueVisitors: []
+      });
+    }
+
+    function saveStats(stats) { write('advantaStats', stats); }
+
+    function registerView(postId) {
+      const visitor = getVisitorId();
+      const stats = getStats();
+      stats.viewedByPost[postId] = stats.viewedByPost[postId] || [];
+      if (!stats.viewedByPost[postId].includes(visitor)) {
+        stats.viewedByPost[postId].push(visitor);
+        stats.views[postId] = (stats.views[postId] || 0) + 1;
+        saveStats(stats);
+      }
+    }
+
+    function toggleLike(postId) {
+      const visitor = getVisitorId();
+      const stats = getStats();
+      stats.likedByPost[postId] = stats.likedByPost[postId] || [];
+      const list = stats.likedByPost[postId];
+      if (list.includes(visitor)) stats.likedByPost[postId] = list.filter(x => x !== visitor);
+      else list.push(visitor);
+      stats.likes[postId] = stats.likedByPost[postId].length;
+      saveStats(stats);
+      render();
+    }
+
+    function socialStub(name) {
+      alert(name + ': здесь будет ссылка на публикацию или канал. Сейчас это заглушка для демонстрации.');
+    }
+
+    function openArticle(postId) {
+      const post = getPosts().find(p => p.id === postId);
+      if (!post) return;
+      registerView(postId);
+      $('articleModal').innerHTML = `
+        <div class="modal-card">
+          <button class="modal-close" onclick="closeArticle()">×</button>
+          <img class="article-image" src="${escapeAttr(post.image)}" alt="${escapeAttr(post.title)}" />
+          <div class="article-content">
+            <div class="article-tag">${escapeHtml(post.tag || 'Новости')}</div>
+            <h2>${escapeHtml(post.title)}</h2>
+            <div class="article-text">${post.body || '<p>Текст новости пока не заполнен.</p>'}</div>
+          </div>
+        </div>`;
+      $('articleModal').classList.remove('hidden');
+      render();
+    }
+
+    function closeArticle() {
+      $('articleModal').classList.add('hidden');
+      $('articleModal').innerHTML = '';
+    }
+
+    function render() {
+      $('homeArrow').classList.toggle('hidden', state.mode === 'public');
+      if (state.mode === 'dev') renderDev();
+      else renderFeed(state.mode);
+    }
+
+    function renderFeed(feed) {
+      const posts = getPosts().filter(p => p.feed === feed);
+      $('main').innerHTML = `<section class="feed-wrap">${posts.map(postBlock).join('') || '<div class="empty-card">Публикаций пока нет.</div>'}</section>`;
+    }
+
+    function postBlock(post) {
+      const stats = getStats();
+      const visitor = getVisitorId();
+      const liked = (stats.likedByPost[post.id] || []).includes(visitor);
+      return `
+        <article class="vk-post">
+          <div class="vk-post-head">
+            <img src="лого к.png" alt="" class="vk-avatar" />
+            <div><strong>ЭДВАНТА</strong><span>${escapeHtml(post.tag || 'Новости')}</span></div>
+          </div>
+          <h2>${escapeHtml(post.title)}</h2>
+          <p>${escapeHtml(post.excerpt || 'Описание публикации')}</p>
+          <img class="vk-post-image" src="${escapeAttr(post.image)}" alt="${escapeAttr(post.title)}" />
+          <div class="vk-post-footer">
+            <button class="vk-like ${liked ? 'liked' : ''}" onclick="toggleLike('${post.id}')">♥ ${stats.likes[post.id] || 0}</button>
+            <span>👁 ${stats.views[post.id] || 0}</span>
+          </div>
+          <div class="vk-post-actions">
+            <button onclick="openArticle('${post.id}')">Читать</button>
+            <button onclick="socialStub('MAX')">MAX</button>
+            <button onclick="socialStub('Telegram')">Telegram</button>
+          </div>
+        </article>`;
+    }
+
+    function renderDev(active = 'write') {
+      const content = active === 'write' ? devWritePanel() : active === 'edit' ? devEditPanel() : devStatsPanel();
+      $('main').innerHTML = `
+        <section class="dev-layout">
+          <nav class="dev-nav">
+            <button class="${active === 'write' ? 'active' : ''}" onclick="renderDev('write')">Написание статей</button>
+            <button class="${active === 'edit' ? 'active' : ''}" onclick="renderDev('edit')">Редактура ленты</button>
+            <button class="${active === 'stats' ? 'active' : ''}" onclick="renderDev('stats')">Статистика</button>
+            <button onclick="state.mode='public'; state.editId=null; render();">На главную</button>
+          </nav>
+          <div class="dev-panel">${content}</div>
+        </section>`;
+      if (active === 'write' && state.editId) fillEditForm(state.editId);
+    }
+
+    function devWritePanel() {
+      return `
+        <h2>${state.editId ? 'Редактирование статьи' : 'Новая статья'}</h2>
+        <div class="form-grid">
+          <div class="field"><label>Куда публикуем</label><select id="postFeed"><option value="public">Основная лента</option><option value="tech">Внутренняя лента</option></select></div>
+          <div class="field"><label>Рубрика</label><input id="postTag" placeholder="Например: Готовая еда" /></div>
+          <div class="field full"><label>Заголовок</label><input id="postTitle" placeholder="Введите заголовок" /></div>
+          <div class="field full"><label>Короткое описание для блока</label><textarea id="postExcerpt" rows="3" placeholder="1-2 предложения для карточки новости"></textarea></div>
+          <div class="field full"><label>Картинка</label><input id="postImage" placeholder="URL картинки или имя файла рядом с HTML" /></div>
+          <div class="field full">
+            <label>Текст статьи</label>
+            <div class="toolbar">
+              <button onclick="format('bold')">B</button>
+              <button onclick="format('italic')">I</button>
+              <button onclick="format('underline')">U</button>
+              <button onclick="formatBlock('h2')">H2</button>
+              <button onclick="formatBlock('blockquote')">Цитата</button>
+              <button onclick="format('insertUnorderedList')">Список</button>
+              <button onclick="format('insertOrderedList')">1. список</button>
+              <button onclick="insertLink()">Ссылка</button>
+              <button onclick="insertImage()">Картинка</button>
+            </div>
+            <div class="editor" id="postEditor" contenteditable="true"></div>
+          </div>
+        </div>
+        <button class="primary-btn" onclick="publishPost()">${state.editId ? 'Сохранить изменения' : 'Опубликовать'}</button>
+        ${state.editId ? '<button class="small-btn" style="margin-left:10px" onclick="cancelEdit()">Отменить</button>' : ''}`;
+    }
+
+    function devEditPanel() {
+      const filter = state.feedFilter;
+      const posts = getPosts().filter(p => filter === 'all' || p.feed === filter);
+      return `
+        <h2>Редактура ленты</h2>
+        <div class="feed-filter">
+          <button class="filter-btn ${filter === 'all' ? 'active' : ''}" onclick="setFeedFilter('all')">Все</button>
+          <button class="filter-btn ${filter === 'public' ? 'active' : ''}" onclick="setFeedFilter('public')">Основная</button>
+          <button class="filter-btn ${filter === 'tech' ? 'active' : ''}" onclick="setFeedFilter('tech')">Внутренняя</button>
+        </div>
+        <div class="edit-list">${posts.map(editItem).join('') || '<div class="notice">Публикаций пока нет.</div>'}</div>`;
+    }
+
+    function editItem(post) {
+      return `
+        <div class="edit-item">
+          <img src="${escapeAttr(post.image)}" alt="" />
+          <div><strong>${escapeHtml(post.title)}</strong><br><span style="color:var(--muted)">${post.feed === 'tech' ? 'Внутренняя' : 'Основная'} · ${escapeHtml(post.tag || 'Без рубрики')}</span></div>
+          <div class="item-actions"><button class="small-btn" onclick="startEdit('${post.id}')">Редактировать</button><button class="danger-btn" onclick="deletePost('${post.id}')">Удалить</button></div>
+        </div>`;
+    }
+
+    function devStatsPanel() {
+      const posts = getPosts();
+      const stats = getStats();
+      const byFeed = (feed) => posts.filter(p => p.feed === feed);
+      const sumViews = (items) => items.reduce((sum, p) => sum + (stats.views[p.id] || 0), 0);
+      const sumLikes = (items) => items.reduce((sum, p) => sum + (stats.likes[p.id] || 0), 0);
+      const publicPosts = byFeed('public');
+      const techPosts = byFeed('tech');
+      return `
+        <h2>Статистика</h2>
+        <div class="stats-section">
+          <h3>Основная лента</h3>
+          <div class="stats-grid">
+            <div class="stat-card"><span>Публикации</span><strong>${publicPosts.length}</strong></div>
+            <div class="stat-card"><span>Просмотры</span><strong>${sumViews(publicPosts)}</strong></div>
+            <div class="stat-card"><span>Лайки</span><strong>${sumLikes(publicPosts)}</strong></div>
+          </div>
+        </div>
+        <div class="stats-section">
+          <h3>Внутренняя лента</h3>
+          <div class="stats-grid">
+            <div class="stat-card"><span>Публикации</span><strong>${techPosts.length}</strong></div>
+            <div class="stat-card"><span>Просмотры</span><strong>${sumViews(techPosts)}</strong></div>
+            <div class="stat-card"><span>Лайки</span><strong>${sumLikes(techPosts)}</strong></div>
+            <div class="stat-card"><span>Ввод пароля</span><strong>${stats.techPasswordInputs || 0}</strong></div>
+            <div class="stat-card"><span>Уникальные входы</span><strong>${(stats.techUniqueVisitors || []).length}</strong></div>
+          </div>
+        </div>
+        <div class="stats-section">
+          <h3>Админ-доступ</h3>
+          <div class="stats-grid">
+            <div class="stat-card"><span>Ввод пароля</span><strong>${stats.devPasswordInputs || 0}</strong></div>
+            <div class="stat-card"><span>Уникальные входы</span><strong>${(stats.devUniqueVisitors || []).length}</strong></div>
+          </div>
+        </div>
+        <div class="notice">На GitHub Pages это демо-статистика через браузер. Реальный учет по IP и надежная защита паролем требуют серверной части.</div>`;
+    }
+
+    function setFeedFilter(filter) { state.feedFilter = filter; renderDev('edit'); }
+    function format(command) { document.execCommand(command, false, null); }
+    function formatBlock(tag) { document.execCommand('formatBlock', false, tag); }
+    function insertLink() { const url = prompt('Введите ссылку'); if (url) document.execCommand('createLink', false, url); }
+    function insertImage() { const url = prompt('Введите URL картинки или имя файла'); if (url) document.execCommand('insertImage', false, url); }
+
+    function publishPost() {
+      const posts = getPosts();
+      const data = {
+        id: state.editId || 'post-' + Date.now(),
+        feed: $('postFeed').value,
+        tag: $('postTag').value.trim() || 'Новости',
+        title: $('postTitle').value.trim(),
+        excerpt: $('postExcerpt').value.trim(),
+        image: $('postImage').value.trim() || 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80',
+        body: $('postEditor').innerHTML.trim() || '<p>Текст статьи пока не заполнен.</p>'
+      };
+      if (!data.title) return alert('Добавьте заголовок статьи.');
+      if (state.editId) {
+        const index = posts.findIndex(p => p.id === state.editId);
+        if (index >= 0) posts[index] = data;
+        state.editId = null;
+      } else posts.unshift(data);
+      savePosts(posts);
+      alert('Публикация сохранена.');
+      renderDev('edit');
+    }
+
+    function startEdit(id) { state.editId = id; renderDev('write'); }
+
+    function fillEditForm(id) {
+      const post = getPosts().find(p => p.id === id);
+      if (!post) return;
+      $('postFeed').value = post.feed;
+      $('postTag').value = post.tag || '';
+      $('postTitle').value = post.title || '';
+      $('postExcerpt').value = post.excerpt || '';
+      $('postImage').value = post.image || '';
+      $('postEditor').innerHTML = post.body || '';
+    }
+
+    function cancelEdit() { state.editId = null; renderDev('write'); }
+
+    function deletePost(id) {
+      if (!confirm('Удалить публикацию?')) return;
+      savePosts(getPosts().filter(p => p.id !== id));
+      renderDev('edit');
+    }
+
+    function openPassword() {
+      $('passwordInput').value = '';
+      $('passwordError').classList.add('hidden');
+      $('passwordModal').classList.remove('hidden');
+      setTimeout(() => $('passwordInput').focus(), 50);
+    }
+
+    function closePassword() { $('passwordModal').classList.add('hidden'); }
+
+    function submitPassword() {
+      const value = $('passwordInput').value;
+      const visitor = getVisitorId();
+      const stats = getStats();
+      if (value === 'MANGO123!') {
+        stats.techPasswordInputs = (stats.techPasswordInputs || 0) + 1;
+        stats.techUniqueVisitors = Array.from(new Set([...(stats.techUniqueVisitors || []), visitor]));
+        saveStats(stats);
+        closePassword();
+        state.mode = 'tech';
+        render();
+        return;
+      }
+      if (value === 'ADV123!') {
+        stats.devPasswordInputs = (stats.devPasswordInputs || 0) + 1;
+        stats.devUniqueVisitors = Array.from(new Set([...(stats.devUniqueVisitors || []), visitor]));
+        saveStats(stats);
+        closePassword();
+        state.mode = 'dev';
+        render();
+        return;
+      }
+      $('passwordError').classList.remove('hidden');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>'"]/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[s]));
+    }
+
+    function escapeAttr(str) { return escapeHtml(str); }
+
+    $('logoButton').addEventListener('click', openPassword);
+    $('homeArrow').addEventListener('click', () => {
+      state.mode = 'public';
+      state.editId = null;
+      render();
+    });
+    $('passwordSubmit').addEventListener('click', submitPassword);
+    $('passwordInput').addEventListener('keydown', e => { if (e.key === 'Enter') submitPassword(); });
+    document.querySelector('[data-close-password]').addEventListener('click', closePassword);
+    $('passwordModal').addEventListener('click', e => { if (e.target.id === 'passwordModal') closePassword(); });
+    $('articleModal').addEventListener('click', e => { if (e.target.id === 'articleModal') closeArticle(); });
+
+    $('splashSlogan').textContent = SLOGANS[Math.floor(Math.random() * SLOGANS.length)];
+    getVisitorId();
+    render();
+    setTimeout(() => $('splash').classList.add('out'), 1550);
+  </script>
+</body>
+</html>
